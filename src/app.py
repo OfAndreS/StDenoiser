@@ -79,11 +79,11 @@ def main() -> None:
         deck.topic("01 ) Pré-Processamento")
 
         deck.split_slide(
-            "O que queremos resolver?",
+            "Formulação do Problema",
             (
                 "Imagine uma gravação de voz feita em um ambiente cheio de interferências, como o chiado do microfone, um zumbido elétrico ou ruídos de fundo. Na prática, o áudio que o microfone capta, y(t), nada mais é do que a soma da voz original com todo esse barulho. O papel do nosso modelo f é justamente separar essa mistura para entregar uma estimativa o mais fiel possível à fala limpa."
             ),
-            media="rag_search_animated.svg",
+            media="alert_incident_animated.svg",
             media_position="left",
             media_vertical_align="center",
         )
@@ -94,11 +94,11 @@ def main() -> None:
 
 
         deck.split_slide(
-            "Por que usar Espectrograma?",
+            "Representação em Espectrograma",
             (
                 "Olhando apenas para a forma de onda tradicional, fala e ruído se misturam em um rabisco denso que dificulta a separação. Ao aplicar a STFT, o áudio vira uma imagem 2D com o tempo na horizontal, a frequência na vertical e a energia nas cores, revelando padrões visuais bem distintos."
             ),
-            media="rag_search_animated.svg",
+            media="observability_traces_animated.svg",
             media_position="right",
             media_vertical_align="center",
         )
@@ -106,17 +106,20 @@ def main() -> None:
         deck.image(UNIT_FIGURES_DIR / "08_Wav.png",border="black",)
         deck.image(UNIT_FIGURES_DIR / "09_STFT.png",border="black",)
 
+        # =====================================================================
+        # Seção 02: Arquitetura do Modelo
+        # =====================================================================
         deck.topic("02 ) Arquitetura do Modelo")
 
         deck.split_slide(
-            "A Ideia do Equalizador Inteligente",
+            "Fluxograma",
             (
                 "Em vez de tentar desenhar uma voz nova do zero, nossa U-Net 2D "
                 "aprende uma máscara suave com valores entre 0 e 1 para cada ponto "
                 "do espectrograma. Pense nela como um equalizador automático: onde "
                 "há só ruído ela fecha o volume (0), e onde há fala ela deixa passar (1)."
             ),
-            media="rag_search_animated.svg",
+            media="remediation_automation_animated.svg",
             media_position="left",
             media_vertical_align="center",
         )
@@ -164,7 +167,7 @@ def main() -> None:
 
         deck.topic("3.1 ) Exploração dos Dados")
         deck.split_slide(
-            "Locutores Separados Entre Treino e Teste",
+            "Separação por Locutor",
             (
                 "Um erro comum em projetos de áudio é colocar frases da mesma pessoa "
                 "no treino e no teste — desse jeito, a rede pode apenas decorar a voz "
@@ -203,13 +206,13 @@ def main() -> None:
         deck.topic("3.2 ) Os 4 Tipos de Ruído")
 
         deck.split_slide(
-            "Quatro Cenários de Ruído Sintético",
+            "Tipos de Ruído Sintético",
             (
                 "Como as gravações originais do CETUC são limpas, misturamos quatro tipos "
                 "de ruído artificial durante o treino (de 0 dB, bem alto, até 20 dB, bem suave). "
                 "Cada ruído atinge faixas diferentes do espectrograma e desafia o modelo de um jeito único."
             ),
-            media="ab_testing_animated.svg",
+            media="classification_nodes_animated.svg",
             media_position="left",
             media_vertical_align="center",
         )
@@ -283,7 +286,7 @@ def main() -> None:
 
         deck.topic("4.1 ) Métricas Físicas e Espectrais")
         deck.split_slide(
-            "Fidelidade na Onda e no Espectro",
+            "Métricas de Sinal e Espectro",
             (
                 "Essas métricas comparam matematicamente o áudio reconstruído com a "
                 "gravação limpa original, verificando quanta energia útil foi recuperada "
@@ -308,15 +311,15 @@ def main() -> None:
 
         deck.topic("4.2 ) Métricas Perceptuais")
         deck.split_slide(
-            "Como o Ouvido Percebe a Voz",
+            "Qualidade e Inteligibilidade",
             (
                 "Um sinal pode ir bem nas contas matemáticas e ainda soar abafado ou "
                 "metálico. Por isso avaliamos também a experiência auditiva: no STOI, "
                 "valores acima de 0,85 indicam fala bem inteligível; no PESQ, notas "
                 "acima de 3,0 representam boa qualidade conversacional."
             ),
-            media="discovery_analytics_animated.svg",
-            media_position="right",
+            media="coverage_laptop.png",
+            media_position="left",
             media_vertical_align="center",
         )
 
@@ -332,7 +335,7 @@ def main() -> None:
         )
 
         deck.split_slide(
-            "Por que Usar SI-SDR?",
+            "Escolha do SI-SDR",
             (
                 "O SNR clássico tem uma armadilha: se a rede devolvesse a fala "
                 "perfeita, sem nada de ruído, mas apenas 10% mais baixa no volume, "
@@ -341,7 +344,7 @@ def main() -> None:
                 "distorções reais na voz."
             ),
             media="lock_verification_animated.svg",
-            media_position="left",
+            media_position="right",
             media_vertical_align="center",
         )
 
@@ -354,11 +357,10 @@ def main() -> None:
             "Resultados",
             (
                 "Da evolução da Loss e qualidade ao longo das 20 épocas de treino até a "
-                "avaliação completa em 2.000 gravações de 10 locutores inéditos, "
-                "cobrindo desde ruído extremo (0 dB) até leve (15 dB)."
+                "avaliação completa em 2.000 gravações de 10 locutores inéditos."
             ),
             media="performance_growth.png",
-            media_position="left",
+            media_position="right",
             media_vertical_align="center",
             kicker="Resultados",
         )
@@ -374,8 +376,8 @@ def main() -> None:
                 "MR-STFT (fidelidade nas frequências e consoantes) e SI-SDR negativo "
                 "(como queremos aumentar o SI-SDR, ele entra subtraindo na Loss)."
             ),
-            media="workflow_sync_animated.svg",
-            media_position="right",
+            media="ml_training_animated.svg",
+            media_position="left",
             media_vertical_align="center",
         )
 
@@ -392,8 +394,8 @@ def main() -> None:
                 "validação caem juntas até -0,266, enquanto a validação alcança "
                 "+10,64 dB de ganho em SI-SDR e +10,40 dB em SNR."
             ),
-            media="metrics_dashboard_animated.svg",
-            media_position="left",
+            media="timeline_milestones_animated.svg",
+            media_position="right",
             media_vertical_align="center",
         )
 
@@ -425,7 +427,7 @@ def main() -> None:
 
         deck.topic("06 ) Visão Geral no Conjunto de Teste")
         deck.split_slide(
-            "Melhora Consistente",
+            "Resultados",
             (
                 "Para medir a generalização real, testamos o modelo nas 2.000 gravações "
                 "completas dos 10 locutores inéditos do conjunto de teste. O resultado "
@@ -499,21 +501,16 @@ def main() -> None:
                     str(pesq["n"]),
                 ],
             },
-            highlights={
-                ("Ganho (Δ)", 0): _cell_badge(f"+{sisdr['delta']:.2f} dB", "10x MENOS RUÍDO", HighlightLevel.HIGH),
-                ("Ganho (Δ)", 2): _cell_badge(f"{lsd['delta']:.2f} dB", "-60% ERRO", HighlightLevel.INFO),
-                ("Ganho (Δ)", 4): _cell_badge(f"+{pesq['delta']:.2f}", "RUIM → BOA", HighlightLevel.HIGH),
-            },
         )
 
         deck.topic("6.1 ) Desempenho por Tipo de Ruído e Gênero")
         deck.split_slide(
-            "Ganho Por Tipo de Ruído",
+            "Ganho por Tipo de Ruído",
             (
                 "A facilidade de limpar um áudio depende de onde o ruído mora no "
                 "espectrograma. Quando ele fica nos graves (brown) ou em linhas "
                 "estreitas (hum), a U-Net separa a interferência com folga. Já o "
-                "ruído rosa (pink) ocupa exatamente as mesmas frequências da fala "
+                "ruído rosa (pink) ocupa exatamente as mesmas frequências da fala, "
                 "sendo o cenário mais desafiador, mas ainda com ganho expressivo de "
                 "clareza (+1,44 no PESQ)."
             ),
@@ -538,30 +535,17 @@ def main() -> None:
                     f"+{by_noise['white']['sisdr']['delta']:.2f} dB",
                     f"+{by_noise['pink']['sisdr']['delta']:.2f} dB",
                 ],
-                "PESQ (Antes → Depois)": [
-                    f"{by_noise['brown']['pesq']['in']:.2f} → {by_noise['brown']['pesq']['out']:.2f}",
-                    f"{by_noise['hum']['pesq']['in']:.2f} → {by_noise['hum']['pesq']['out']:.2f}",
-                    f"{by_noise['white']['pesq']['in']:.2f} → {by_noise['white']['pesq']['out']:.2f}",
-                    f"{by_noise['pink']['pesq']['in']:.2f} → {by_noise['pink']['pesq']['out']:.2f}",
+                "ΔPESQ": [
+                    f"{by_noise['brown']['pesq']['delta']:+.2f}",
+                    f"{by_noise['hum']['pesq']['delta']:+.2f}",
+                    f"{by_noise['white']['pesq']['delta']:+.2f}",
+                    f"{by_noise['pink']['pesq']['delta']:+.2f}",
                 ],
-                "O que explica esse comportamento": [
-                    "Energia concentrada nos graves; a U-Net limpa quase tudo sem tocar na voz",
-                    "Maior salto de conforto (+1,80 em PESQ): a máscara apaga as 3 linhas do zumbido",
-                    "Maior queda de erro espectral (-1,73 dB em LSD) ao limpar o chiado agudo",
-                    "Imita o formato da fala humana, fisicamente mais difícil, ainda entrega +1,44 PESQ",
-                ],
-            },
-            highlights={
-                ("PESQ (Antes → Depois)", 1): _cell_badge(
-                    f"{by_noise['hum']['pesq']['in']:.2f} → {by_noise['hum']['pesq']['out']:.2f}",
-                    "SALTO +1,80",
-                    HighlightLevel.HIGH,
-                ),
             },
         )
 
         deck.split_slide(
-            "Equidade Entre Vozes entre Gêneros",
+            "Desempenho por Gênero",
             (
                 "O modelo generaliza de forma equilibrada: a inteligibilidade final "
                 "(STOI) empata em 0,885 para vozes femininas e 0,884 para masculinas. "
@@ -583,7 +567,7 @@ def main() -> None:
         deck.divider()
 
         # =====================================================================
-        # Seção 06: Inspeção Visual e Auditiva (Antes vs. Depois)
+        # Seção 07: Avaliação Auditiva e Visual (Antes vs. Depois)
         # =====================================================================
         deck.split_slide(
             "Inspeção Visual e Auditiva",
@@ -591,7 +575,7 @@ def main() -> None:
                 "Enxergando a máscara da U-Net em ação e ouvindo o resultado real "
                 "no cenário mais difícil do estudo: ruído rosa a 5 dB."
             ),
-            media="discovery_analytics_animated.svg",
+            media="discovery_cover.png",
             media_position="right",
             media_vertical_align="center",
             kicker="Áudio & Espectrograma",
@@ -599,18 +583,18 @@ def main() -> None:
 
         deck.divider()
 
-        deck.topic("07 ) Ouvindo a Diferença na Prática")
+        deck.topic("07 ) Avaliação Auditiva e Visual")
 
         deck.split_slide(
-            "...",
+            "Amostras de Áudio (Teste)",
             (
                 "Abaixo estão duas gravações reais do conjunto de teste, da locutora "
-                "<code>Anesia_F040</code>, que nunca foi ouvida durante o treino, contaminadas "
+                "Anesia_F040, que nunca foi ouvida durante o treino, contaminadas "
                 "com ruído rosa a 5 dB. Use o player para alternar entre o áudio original, "
                 "o ruidoso e o resultado limpo pela U-Net."
             ),
-            media="team_collaboration.png",
-            media_position="right",
+            media="coverage_workspace_animated.svg",
+            media_position="left",
             media_vertical_align="center",
         )
 
@@ -665,15 +649,14 @@ def main() -> None:
         )
 
         deck.split_slide(
-            "Enxergando o Espectrograma",
+            "Formas de Onda e Espectrogramas",
             (
-                "Nos mapas abaixo, referentes à Amostra 0, dá para ver exatamente como o "
-                "modelo atua: enquanto o áudio ruidoso tem o fundo todo preenchido pela "
-                "energia do ruído, a máscara gerada pela U-Net usa regiões escuras para "
-                "indicar onde o som foi silenciado e linhas claras para mostrar onde a voz "
-                "foi preservada."
+                "Nas figuras abaixo (Amostra 0), vemos primeiro as formas de onda — "
+                "limpa, ruidosa, recuperada e o erro residual — e em seguida os "
+                "espectrogramas com a máscara predita pela U-Net, onde áreas escuras "
+                "atenuam o ruído e regiões claras preservam a voz."
             ),
-            media="team_collaboration.png",
+            media="ci_cd_pipeline_animated.svg",
             media_position="right",
             media_vertical_align="center",
         )
@@ -682,15 +665,19 @@ def main() -> None:
             [
                 (
                     UNIT_FIGURES_DIR / "06_sample_0_triplet" / "01_waveform_limpo.png",
+                    "1. Forma de Onda Limpa (Referência)",
                 ),
                 (
                     UNIT_FIGURES_DIR / "06_sample_0_triplet" / "02_waveform_ruidoso.png",
+                    "2. Forma de Onda Ruidosa (Pink 5 dB)",
                 ),
                 (
                     UNIT_FIGURES_DIR / "06_sample_0_triplet" / "03_waveform_denoised.png",
+                    "3. Forma de Onda Denoised (Saída)",
                 ),
                 (
                     UNIT_FIGURES_DIR / "06_sample_0_triplet" / "04_waveform_erro_residual.png",
+                    "4. Erro Residual (Diferença)",
                 ),
             ],
             columns=2,
@@ -701,15 +688,19 @@ def main() -> None:
             [
                 (
                     UNIT_FIGURES_DIR / "06_sample_0_triplet" / "05_espectrograma_limpo.png",
+                    "1. Espectrograma Limpo (Referência)",
                 ),
                 (
                     UNIT_FIGURES_DIR / "06_sample_0_triplet" / "06_espectrograma_ruidoso.png",
+                    "2. Espectrograma Ruidoso (Pink 5 dB)",
                 ),
                 (
                     UNIT_FIGURES_DIR / "06_sample_0_triplet" / "07_espectrograma_denoised.png",
+                    "3. Espectrograma Denoised (Saída)",
                 ),
                 (
                     UNIT_FIGURES_DIR / "06_sample_0_triplet" / "08_mascara_predita_unet.png",
+                    "4. Máscara IRM Predita pela U-Net",
                 ),
             ],
             columns=2,
