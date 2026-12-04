@@ -92,6 +92,9 @@ def main() -> None:
             r"y(t) = s(t) + n(t)",
         )
 
+        deck.latex(
+            r"y(t) - n(t) = s(t)",
+        )
 
         deck.split_slide(
             "Representação em Espectrograma",
